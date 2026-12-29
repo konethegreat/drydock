@@ -1,0 +1,34 @@
+# >>> AgentOS local agent caches (rule files stay tracked) >>>
+.claude/settings.local.json
+.qoder/settings.local.json
+CLAUDE.local.md
+AGENTS.local.md
+GEMINI.local.md
+# <<< AgentOS <<<
+
+# Rust
+target/
+
+# Node and Tauri frontend
+node_modules/
+dist/
+apps/desktop/dist/
+apps/desktop/src-tauri/gen/
+*.tsbuildinfo
+
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+
+# Local runtime state and test artifacts
+*.db
+*.db-shm
+*.db-wal
+.drydock-quarantine/
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
