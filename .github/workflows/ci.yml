@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  rust-check:
+    name: Format, Clippy, Test, and Constitution Scan
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache Cargo registry and target
+        uses: Swatinem/rust-cache@v2
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Run clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Run tests
+        run: cargo test --workspace
+
+      - name: Scan for banned dashes and markers
+        shell: pwsh
+        run: |
+          $files = git ls-files
+          $bad = 0
+          foreach ($f in $files) {
+            if (-not (Test-Path $f)) { continue }
+            $ext = [System.IO.Path]::GetExtension($f)
+            if ($ext -in @(".png", ".jpg", ".ico", ".exe", ".lock")) { continue }
+            $text = Get-Content -Raw -Encoding UTF8 $f
+            $scope = $text
+            if ($f -in @("AGENTS.md","CLAUDE.md","GEMINI.md",".qoder/rules/agentos.md",".agents/rules/agentos.md")) {
+              $parts = $text -split "<!-- AGENTOS:END -->", 2
+              $scope = if ($parts.Count -gt 1) { $parts[1] } else { "" }
+            }
+            if ($scope -match "[\u2013\u2014]") {
+              Write-Host "DASH in $f"
+              $bad++
+            }
+            $markers = @(("TO" + "DO"), ("FIX" + "ME"), ("implement " + "later"), ("place" + "holder"))
+            $markerPattern = "\b(" + ($markers -join "|") + ")\b"
+            if ($scope -match $markerPattern) {
+              Write-Host "MARKER in $f"
+              $bad++
+            }
+          }
+          if ($bad -gt 0) {
+            Write-Host "Constitution scan failed with $bad hit(s)"
+            exit 1
+          }
+          Write-Host "Constitution scan passed"
