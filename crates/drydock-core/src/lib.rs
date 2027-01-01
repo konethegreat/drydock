@@ -9,6 +9,7 @@ pub mod error;
 pub mod risk;
 pub mod rollback;
 pub mod scan;
+pub mod schema;
 
 pub use action::{ActionKind, ActionPlan, ActionStep, PolicyDecision, PolicyViolation};
 pub use agent::{
