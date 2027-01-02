@@ -129,6 +129,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "drydock-actions"
+version = "0.1.0"
+dependencies = [
+ "chrono",
+ "drydock-core",
+ "drydock-probes",
+ "hex",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "uuid",
+]
+
+[[package]]
 name = "drydock-core"
 version = "0.1.0"
 dependencies = [
