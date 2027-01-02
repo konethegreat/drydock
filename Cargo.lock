@@ -244,6 +244,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "drydock-agents"
+version = "0.1.0"
+dependencies = [
+ "chrono",
+ "drydock-actions",
+ "drydock-byok",
+ "drydock-core",
+ "drydock-probes",
+ "drydock-scanner",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "uuid",
+]
+
+[[package]]
 name = "drydock-byok"
 version = "0.1.0"
 dependencies = [
