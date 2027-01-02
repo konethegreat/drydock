@@ -34,8 +34,9 @@ Drydock packages that workflow into a native, bring-your-own-key (BYOK) applicat
 |   |-- drydock-scanner/       # Fast cross-platform disk scanner and bloat signature matcher
 |   |-- drydock-probes/        # Read-only OS, hardware, process, and power-plan probes
 |   |-- drydock-actions/       # Policy Gate, quarantine, rollback journal, and watchdog
-|   |-- drydock-byok/          # OS keyring storage and multi-provider LLM client trait
-|   `-- drydock-agents/        # Scout, Planner, Guardian, Executor, and Verifier orchestration
+|   |-- drydock-byok/          # OS keyring storage, path redactor, and multi-provider LLM client
+|   |-- drydock-agents/        # Scout, Planner, Guardian, Executor, and Verifier orchestration
+|   `-- drydock-cli/           # Command-line runner for scan, bloat, diagnose, and policy checks
 |-- docs/
 |   `-- superpowers/specs/     # Formal design specification
 |-- ARCHITECTURE.md            # System architecture, crate graph, and data flow
@@ -63,9 +64,21 @@ Drydock packages that workflow into a native, bring-your-own-key (BYOK) applicat
 - [CONTRIBUTING.md](CONTRIBUTING.md): prerequisites, RAM-conscious build rules, and safety review checklist.
 - [Design Specification](docs/superpowers/specs/2026-12-29-drydock-design.md): intent, constraints, approaches evaluated, and decisions made.
 
+## Quick Start (CLI)
+
+Build and test the Rust workspace (7 crates, 97 passing tests):
+
+```powershell
+cargo test --workspace
+cargo run -p drydock-cli -- --help
+cargo run -p drydock-cli -- diagnose --top 5
+cargo run -p drydock-cli -- bloat "C:\path\to\project" --safe-only
+cargo run -p drydock-cli -- mode preview gaming --game cod.exe
+```
+
 ## Status
 
-Milestones M1, M2, and M3 complete (`drydock-core`, `drydock-scanner`, `drydock-probes`, `drydock-actions`, `drydock-byok`, and `drydock-agents` implemented with 90 passing tests). Next up: M4 (Performance Mode builders and `drydock-cli`).
+Milestones M1 through M4 complete (`drydock-core`, `drydock-scanner`, `drydock-probes`, `drydock-actions`, `drydock-byok`, `drydock-agents`, and `drydock-cli` implemented with 97 passing tests). Next up: Milestone M5 (`apps/desktop` Tauri v2 + React 19 + TypeScript + Tailwind UI).
 
 ## License
 

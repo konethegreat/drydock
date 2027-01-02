@@ -57,7 +57,8 @@ drydock-core
 - `crates/drydock-actions`: The sole crate permitted to mutate the filesystem or OS configuration. Enforces the deterministic Policy Gate, writes the rollback journal before applying changes, manages `.drydock-quarantine`, and runs the Performance Mode process watchdog.
 - `crates/drydock-byok`: Stores and retrieves API keys via OS-native credential vaults and implements a unified async completion and tool-calling trait across providers.
 - `crates/drydock-agents`: Coordinates the five-stage pipeline (Scout -> Planner -> Guardian -> Executor -> Verifier) with structured JSON outputs, bounded retry loops, and human approval checkpoints.
-- `apps/desktop`: Tauri v2 desktop shell with capability-scoped commands exposing only safe read probes, planning flows, explicit user approval, and rollback controls to the React 19 frontend.
+- `crates/drydock-cli`: Zero-dependency command-line runner exposing read-only scans, diagnostics, bloat listings, Performance Mode previews, Policy Gate validation, quarantine listing, and journal inspection.
+- `apps/desktop`: Tauri v2 desktop shell (planned in M5) with capability-scoped commands exposing only safe read probes, planning flows, explicit user approval, and rollback controls to the React 19 frontend.
 - `apps/mobile`: Reserved for Phase 2 mobile targets (Android local scanner + optional Shizuku/ADB tuning, iOS Photos library cleaner + remote desktop companion).
 
 ## Multi-Agent Safety Pipeline
