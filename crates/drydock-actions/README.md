@@ -15,8 +15,9 @@ Implemented and verified (Milestone M2).
 - `journal.rs`: `RollbackJournal` backed by `rusqlite 0.32` (`bundled`) plus append-only JSONL audit log, validated `SessionState` transitions, crash-recovery query (`find_unfinished_sessions`), and `redact_secrets()`.
 - `executor.rs`: `SystemBackend` trait (`WindowsSystemBackend` using `powercfg`, `reg`, and Shell Recycle Bin), and transactional `ActionExecutor` with automatic LIFO rollback on mid-session failure.
 - `watchdog.rs`: `is_pid_alive()` and `wait_and_revert()` automatically reverting active Performance Modes when the target process exits.
+- `modes.rs`: Declarative plan builders (`build_gaming_mode_plan`, `build_dev_cleanup_plan`, `build_battery_saver_plan`, `build_mode_plan`) verified against `PolicyGate`.
 
 ## Boundaries
 
 - **Side effects:** Executes mutations only after passing `PolicyGate`, verifying the approved plan fingerprint, and writing the pre-action journal snapshot.
-- **Verification:** `cargo test -p drydock-actions` (24 unit and integration tests passing).
+- **Verification:** `cargo test -p drydock-actions` (26 unit and integration tests passing).

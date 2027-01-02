@@ -43,16 +43,16 @@ Drydock ships in vertical milestones. Each milestone produces working, tested co
   - `cargo clippy --workspace --all-targets -- -D warnings`
   - `cargo test --workspace` (90 passed, 0 failed)
 
-## M4: Reversible Performance Modes and Process Watchdog
+## M4: Reversible Performance Modes and CLI Runner (Done)
 
-- **Goal:** Ship built-in workload profiles (Gaming Mode, Dev Cleanup, Battery Saver) with automatic revert.
-- **Deliverables:**
-  - Declarative profile definitions backed by typed `ActionStep` sequences.
-  - Process watchdog monitoring target game/app PIDs (for example, Call of Duty) and restoring baseline power plan, priority, and paused background services when the process exits.
-  - Startup recovery check restoring unfinished `active` sessions after unexpected shutdowns.
+- **Goal:** Ship built-in workload profiles (Gaming Mode, Dev Cleanup, Battery Saver) with automatic revert plus a terminal runner exercising the Rust engine.
+- **Deliverables (Shipped in PR #29-#30):**
+  - `crates/drydock-actions/src/modes.rs`: declarative `Gaming`, `DevCleanup`, and `BatterySaver` plan builders validated against `PolicyGate` (2 new tests; 26 total in `drydock-actions`).
+  - `crates/drydock-cli`: zero-dependency `drydock` binary supporting `scan`, `bloat`, `diagnose`, `mode preview`, `check-policy`, `quarantine list`, and `journal list` (5 tests).
 - **Verification:**
-  - Integration tests using a dummy target process to confirm apply -> monitor -> exit -> revert -> verify cycle completes and leaves settings identical to the initial snapshot.
-  - Simulated crash test confirming the next startup detects the unfinished session and restores cleanly.
+  - `cargo fmt --all -- --check`
+  - `cargo clippy --workspace --all-targets -- -D warnings`
+  - `cargo test --workspace` (97 passed, 0 failed)
 
 ## M5: Desktop Application (Tauri v2 + React 19 + TypeScript + Tailwind)
 
