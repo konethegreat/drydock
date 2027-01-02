@@ -1,0 +1,12 @@
+[package]
+name = "drydock-probes"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Read-only OS, hardware, process, startup, and power-plan probes for Drydock."
+
+[dependencies]
+drydock-core.workspace = true
+chrono.workspace = true
+sysinfo.workspace = true
