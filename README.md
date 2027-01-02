@@ -65,7 +65,7 @@ Drydock packages that workflow into a native, bring-your-own-key (BYOK) applicat
 
 ## Status
 
-Active design and scaffold phase (Milestone M0). Next milestone is M1: `drydock-core` and `drydock-scanner`.
+Milestones M1 and M2 complete (`drydock-core`, `drydock-scanner`, `drydock-probes`, and `drydock-actions` implemented with 70 passing tests). Next up: M3 (`drydock-byok` and `drydock-agents`).
 
 ## License
 
