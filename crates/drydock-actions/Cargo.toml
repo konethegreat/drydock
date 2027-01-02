@@ -1,0 +1,20 @@
+[package]
+name = "drydock-actions"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Deterministic Policy Gate, quarantine, rollback journal, and watchdog for Drydock."
+
+[dependencies]
+drydock-core.workspace = true
+drydock-probes.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+sha2.workspace = true
+hex.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
