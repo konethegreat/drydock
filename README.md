@@ -65,7 +65,7 @@ Drydock packages that workflow into a native, bring-your-own-key (BYOK) applicat
 
 ## Status
 
-Milestones M1 and M2 complete (`drydock-core`, `drydock-scanner`, `drydock-probes`, and `drydock-actions` implemented with 70 passing tests). Next up: M3 (`drydock-byok` and `drydock-agents`).
+Milestones M1, M2, and M3 complete (`drydock-core`, `drydock-scanner`, `drydock-probes`, `drydock-actions`, `drydock-byok`, and `drydock-agents` implemented with 90 passing tests). Next up: M4 (Performance Mode builders and `drydock-cli`).
 
 ## License
 

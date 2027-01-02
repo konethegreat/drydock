@@ -2,20 +2,19 @@
 
 Bring-your-own-key (BYOK) credential vault integration and multi-provider LLM client adapter.
 
-## Responsibilities
+## Status
 
-- Store and retrieve API keys exclusively in OS-native credential vaults (Windows Credential Manager, macOS Keychain, Linux Secret Service).
-- Provide a unified async completion and structured tool-calling trait across OpenAI, Anthropic, Google Gemini, OpenRouter, and local Ollama.
-- Support optional per-agent model routing (for example, a low-cost fast model for Scout/Guardian and a stronger reasoning model for Planner).
-- Provide optional local path redaction that substitutes usernames and sensitive directory names before outbound requests leave the device.
+Implemented and verified (Milestone M3).
+
+## Modules
+
+- `vault.rs`: `ApiKey` wrapper (redacted `Debug` and `Display`), `SecretVault` trait, `OsKeyringVault` (target-scoped `keyring 3`: Windows Credential Manager, macOS Keychain, Linux Secret Service), and `InMemoryVault` for tests.
+- `redactor.rs`: `PathRedactor` deterministically replacing local usernames and home paths with opaque tokens before outbound requests and restoring them on-device.
+- `provider.rs`: `ProviderKind` (`OpenAi`, `Anthropic`, `Gemini`, `OpenRouter`, `Ollama`), `ChatMessage`, `CompletionRequest`, `CompletionResponse`, and `LlmProvider` trait.
+- `adapters.rs`: Request builders, response parsers, HTTP error mapper (401/403/429/invalid JSON without key leaks), and `HttpLlmProvider` backed by `ureq 2`.
+- `router.rs`: `AgentModelRoute`, `ByokConfig` with per-agent role overrides, and `ByokClient` uniting vault lookup, optional path redaction, and transport.
 
 ## Boundaries
 
-- **Side effects:** Network calls only to the user-configured LLM endpoint; credential reads/writes only through the OS keyring.
-- **Security Invariant:** API keys are never persisted in SQLite, JSON config files, logs, error messages, or audit records.
-- **Dependencies:** `drydock-core`, keyring crate, async HTTP client (`reqwest` or unified Rust LLM layer selected in M3).
-
-## Test Strategy (M3)
-
-- Mock HTTP adapter tests for each provider payload format and error handling (401, rate limits, timeouts, malformed JSON).
-- Redaction tests confirming usernames and secret patterns never leak into outbound prompts or log lines.
+- **Side effects:** Network calls only to user-configured endpoints; credentials read/written only through the OS keyring.
+- **Verification:** `cargo test -p drydock-byok` (10 unit tests passing).

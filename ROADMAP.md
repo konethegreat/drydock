@@ -32,20 +32,16 @@ Drydock ships in vertical milestones. Each milestone produces working, tested co
   - `cargo clippy --workspace --all-targets -- -D warnings`
   - `cargo test --workspace` (70 passed, 0 failed)
 
-## M3: BYOK Provider Layer and Multi-Agent Orchestrator
+## M3: BYOK Provider Layer and Multi-Agent Orchestrator (Done)
 
 - **Goal:** Connect user-supplied API keys securely and wire the five-stage Scout -> Planner -> Guardian -> Executor -> Verifier pipeline.
-- **Deliverables:**
-  - `crates/drydock-byok`: OS keyring integration (`windows`, macOS Keychain, Linux Secret Service) and unified provider adapter for OpenAI, Anthropic, Google Gemini, OpenRouter, and local Ollama, plus optional path redaction.
-  - `crates/drydock-agents`: structured JSON tool-calling loop, Scout summary builder, Planner plan generator, independent Guardian critique, bounded retry loop on rejection, and Verifier post-check evaluator.
+- **Deliverables (Shipped in PR #22-#27):**
+  - `crates/drydock-byok`: target-scoped OS keyring (`keyring 3`), redacted `ApiKey`, `PathRedactor`, `ureq 2` HTTP transport with adapters for OpenAI, Anthropic, Google Gemini, OpenRouter, and Ollama, plus `ByokClient` per-agent model router (10 tests).
+  - `crates/drydock-agents`: `ScoutAgent`, `PlannerAgent`, independent read-only `GuardianAgent`, deterministic `VerifierAgent`, and `DrydockPipeline` orchestrator with bounded retries, Policy Gate override, and automatic rollback on regression (10 tests).
 - **Verification:**
-  - `cargo test -p drydock-byok -p drydock-agents`
-  - Mock provider contract tests verifying:
-    - Scout sends only aggregated summaries, never raw full-drive dumps.
-    - Guardian rejects an unsafe or incomplete plan and returns feedback to Planner.
-    - Policy Gate blocks an unsafe plan even when both mock Planner and mock Guardian approve it.
-    - Verifier triggers automatic rollback when a post-action probe reports regression.
-    - API keys never appear in logs, error strings, or serialized journal records.
+  - `cargo fmt --all -- --check`
+  - `cargo clippy --workspace --all-targets -- -D warnings`
+  - `cargo test --workspace` (90 passed, 0 failed)
 
 ## M4: Reversible Performance Modes and Process Watchdog
 
