@@ -3,6 +3,7 @@
 pub mod adapters;
 pub mod provider;
 pub mod redactor;
+pub mod router;
 pub mod vault;
 
 pub use adapters::{
@@ -11,4 +12,5 @@ pub use adapters::{
 };
 pub use provider::{ChatMessage, CompletionRequest, CompletionResponse, LlmProvider, ProviderKind};
 pub use redactor::PathRedactor;
+pub use router::{AgentModelRoute, ByokClient, ByokConfig};
 pub use vault::{ApiKey, InMemoryVault, OsKeyringVault, SecretVault, KEYRING_SERVICE};
