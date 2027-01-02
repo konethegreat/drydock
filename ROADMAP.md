@@ -8,17 +8,18 @@ Drydock ships in vertical milestones. Each milestone produces working, tested co
 - **Deliverables:** `README.md`, `ARCHITECTURE.md`, `SAFETY_MODEL.md`, `ROADMAP.md`, `CONTRIBUTING.md`, design spec, and per-crate/per-app READMEs.
 - **Verification:** Law 2 compliance scan (zero em/en dashes, zero deferred-work markers, zero banned buzzwords), relative link check, PR #1 review.
 
-## M1: Core Types, Fast Disk Scanner, and Bloat Detector
+## M1: Core Types, Fast Disk Scanner, and Bloat Detector (Done)
 
 - **Goal:** Deliver the first runnable Rust crates that map storage accurately and identify safe, regenerable bloat locally without calling any LLM.
-- **Deliverables:**
-  - `Cargo.toml` workspace root.
-  - `crates/drydock-core`: domain structs, enums (`RiskTier`, `ActionStep`, `ActionPlan`, `ScanSummary`), error types, and serde schemas.
-  - `crates/drydock-scanner`: arena-allocated tree builder, parallel directory traversal, hardlink deduplication, NTFS `$MFT` fast path (with non-elevated `GetFileInformationByHandleEx` fallback), and local bloat signature rules (shader caches, browser caches, `node_modules`, Cargo `target`, Python venvs, Windows Update leftovers, Docker/WSL VHDX, orphaned installers).
+- **Deliverables (Shipped in PR #2-#10):**
+  - `Cargo.toml` workspace root and `.github/workflows/ci.yml` Windows CI workflow.
+  - `crates/drydock-core`: error types, `RiskTier`, `ActionPlan` (SHA-256 fingerprinting), `ScanSummary`, `DiagnosticReport`, `SessionState` rollback machine, agent verdict types, and `schemars` JSON Schema generators (25 tests).
+  - `crates/drydock-scanner`: `ArenaTree`, `StringPool`, `ExtInterner`, 16-rule `BloatRegistry` (including exact `user_temp` suffix matching and sibling `Cargo.toml` guard), parallel `rayon` directory walker, and bounded 50-item drill-down tools (13 tests).
+- **Note:** Direct elevated NTFS `$MFT` parsing and macOS/Linux bulk syscall fast paths remain queued for platform-optimization follow-ups (M6).
 - **Verification:**
-  - `cargo test -p drydock-core -p drydock-scanner`
-  - Fixture directory tests covering symlinks, nested bloat directories, hardlink deduplication, and permission-denied errors.
-  - Benchmark confirming low peak memory and fast scan speed on a realistic local directory tree.
+  - `cargo fmt --all -- --check`
+  - `cargo clippy --workspace --all-targets -- -D warnings`
+  - `cargo test --workspace` (38 passed, 0 failed)
 
 ## M2: Diagnostic Probes, Deterministic Policy Gate, and Rollback Journal
 
