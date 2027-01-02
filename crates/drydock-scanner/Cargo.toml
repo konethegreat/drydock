@@ -1,0 +1,15 @@
+[package]
+name = "drydock-scanner"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Fast local-first disk scanner and bloat signature matcher for Drydock."
+
+[dependencies]
+drydock-core.workspace = true
+chrono.workspace = true
+rayon.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
