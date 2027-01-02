@@ -6,5 +6,5 @@ pub mod policy;
 
 pub use policy::{
     check_path_allowed, lint_custom_script, normalize_for_match, resolve_canonical_path,
-    PathRejection, ScriptViolation,
+    PathRejection, PolicyGate, ScriptViolation,
 };
