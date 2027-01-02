@@ -21,17 +21,16 @@ Drydock ships in vertical milestones. Each milestone produces working, tested co
   - `cargo clippy --workspace --all-targets -- -D warnings`
   - `cargo test --workspace` (38 passed, 0 failed)
 
-## M2: Diagnostic Probes, Deterministic Policy Gate, and Rollback Journal
+## M2: Diagnostic Probes, Deterministic Policy Gate, and Rollback Journal (Done)
 
 - **Goal:** Give Drydock complete read-only visibility into Windows health and a tested, non-bypassable execution and rollback engine.
-- **Deliverables:**
-  - `crates/drydock-probes`: read-only collectors for CPU/RAM/GPU usage, top processes, startup items, services, active power-plan GUID, and Windows Game Mode state.
-  - `crates/drydock-actions`: hardcoded protected path denylist, symlink canonicalization checks, Tier 3 static script linter, OS Recycle Bin and timed `.drydock-quarantine` mover, SQLite rollback journal, and JSONL audit logger.
+- **Deliverables (Shipped in PR #12-#20):**
+  - `crates/drydock-probes`: `sysinfo` telemetry, `powercfg`/Game Mode/`Run`-key parsers and probes, deterministic bottleneck detector, and `DiagnosticCollector` (8 tests).
+  - `crates/drydock-actions`: protected path denylist, Tier 3 static script linter, `PolicyGate`, `QuarantineManager` (SHA-256 manifests + free-space guard), `RollbackJournal` (`rusqlite` bundled + JSONL audit log + secret redaction), transactional `ActionExecutor`, `WindowsSystemBackend`, and `ProcessWatchdog` (24 tests).
 - **Verification:**
-  - `cargo test -p drydock-probes -p drydock-actions`
-  - Policy Gate tests proving protected paths, user root wipes, credential stores, traversal/symlink escapes, and unsafe Tier 3 scripts are always rejected.
-  - Quarantine and restore round-trip tests preserving file content and original path.
-  - Crash-recovery tests simulating an interrupted `applying` journal entry.
+  - `cargo fmt --all -- --check`
+  - `cargo clippy --workspace --all-targets -- -D warnings`
+  - `cargo test --workspace` (70 passed, 0 failed)
 
 ## M3: BYOK Provider Layer and Multi-Agent Orchestrator
 

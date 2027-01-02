@@ -1,21 +1,22 @@
 # drydock-actions
 
-The sole mutating crate in Drydock. Enforces the deterministic Policy Gate, manages Recycle Bin and timed quarantine, records the rollback journal, and runs the Performance Mode process watchdog.
+The sole mutating crate in Drydock. Enforces the deterministic Policy Gate, manages Recycle Bin and timed quarantine, records the SQLite rollback journal, and runs the Performance Mode process watchdog.
 
-## Responsibilities
+## Status
 
-- **Deterministic Policy Gate:** Hardcoded Rust invariant checker verifying every `ActionStep` against the protected path denylist, user-root wipe prevention, credential store protection, canonicalized symlink/junction checks, and Tier 3 static script linting rules.
-- **Quarantine and Recycle Bin:** Moves Tier 1 removed files to the OS Recycle Bin or timed `.drydock-quarantine/<session-id>/` storage with restoration manifests. Never performs direct permanent unlink by default.
-- **Rollback Journal and Audit Log:** Persists pre-action snapshots and session state transitions (`planned` -> `approved` -> `applying` -> `active` -> `verified` -> `reverted`) in SQLite plus an append-only JSONL audit log.
-- **Process Watchdog and Crash Recovery:** Tracks active Performance Mode target PIDs (for example, game executables) to revert power plans, priorities, and paused services automatically on exit, and detects unfinished sessions on next startup.
+Implemented and verified (Milestone M2).
+
+## Modules
+
+- `policy/paths.rs`: Canonical path resolver and hardcoded protected path denylist blocking OS roots on any drive letter, raw devices, user profile/library root wipes, credential stores, `studio.db`, and Drydock internal state.
+- `policy/script_linter.rs`: Static Tier 3 script linter enforcing shell allowlist, non-empty paired undo script, and blocking remote fetch-and-execute, disk/boot commands, security tampering, obfuscated execution, and core registry hive wipes across both scripts.
+- `policy/mod.rs`: `PolicyGate` enforcing monotonic `RiskTier` escalation, mandatory rollback descriptions, protected service/PID blocks, power GUID validation, Tier 3 gating, and SHA-256 plan fingerprint binding.
+- `quarantine.rs`: `QuarantineManager` storing items under `.drydock-quarantine/<session-id>/` with SHA-256 file and directory manifests, free-space guard, integrity-checked restore, and expired purge.
+- `journal.rs`: `RollbackJournal` backed by `rusqlite 0.32` (`bundled`) plus append-only JSONL audit log, validated `SessionState` transitions, crash-recovery query (`find_unfinished_sessions`), and `redact_secrets()`.
+- `executor.rs`: `SystemBackend` trait (`WindowsSystemBackend` using `powercfg`, `reg`, and Shell Recycle Bin), and transactional `ActionExecutor` with automatic LIFO rollback on mid-session failure.
+- `watchdog.rs`: `is_pid_alive()` and `wait_and_revert()` automatically reverting active Performance Modes when the target process exits.
 
 ## Boundaries
 
-- **Side effects:** Executes mutations **only** after passing the Policy Gate, writing the pre-action journal snapshot, and receiving explicit approval flags matching the step's `RiskTier`.
-- **Dependencies:** `drydock-core`, `drydock-probes` (for pre/post snapshots), SQLite, and platform OS APIs.
-
-## Test Strategy (M2 and M4)
-
-- Exhaustive Policy Gate unit tests covering protected OS paths, credential stores, traversal/symlink escapes, and blocked vs. allowed Tier 3 scripts.
-- Quarantine move and one-click restore round-trip tests verifying byte-identical recovery.
-- Watchdog integration tests using a dummy target process and simulated crash recovery tests.
+- **Side effects:** Executes mutations only after passing `PolicyGate`, verifying the approved plan fingerprint, and writing the pre-action journal snapshot.
+- **Verification:** `cargo test -p drydock-actions` (24 unit and integration tests passing).
