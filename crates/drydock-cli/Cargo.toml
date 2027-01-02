@@ -1,0 +1,23 @@
+[package]
+name = "drydock-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Command-line runner for Drydock scanning, diagnostics, modes, and Policy Gate checks."
+
+[[bin]]
+name = "drydock"
+path = "src/main.rs"
+
+[dependencies]
+drydock-core.workspace = true
+drydock-scanner.workspace = true
+drydock-probes.workspace = true
+drydock-actions.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+chrono.workspace = true
+uuid.workspace = true
