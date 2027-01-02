@@ -5,6 +5,7 @@ members = [
     "crates/drydock-scanner",
     "crates/drydock-probes",
     "crates/drydock-actions",
+    "crates/drydock-byok",
 ]
 
 [workspace.package]
