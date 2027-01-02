@@ -10,6 +10,8 @@ pub enum MatchPattern {
     DirName(&'static str),
     /// Matches when the normalized lowercase path contains this substring.
     PathContains(&'static str),
+    /// Matches when the normalized lowercase path ends with this exact suffix.
+    PathEndsWith(&'static str),
     /// Matches a file with this lowercase extension (without leading dot).
     FileExtension(&'static str),
 }
@@ -163,7 +165,7 @@ impl BloatRegistry {
                 id: "user_temp",
                 label: "User temporary directory",
                 category: BloatCategory::OsTempOrUpdate,
-                pattern: MatchPattern::PathContains("/appdata/local/temp"),
+                pattern: MatchPattern::PathEndsWith("/appdata/local/temp"),
                 safe_to_quarantine: true,
                 rationale: "Temporary staging directory; skip actively locked files.",
                 is_dir: true,
@@ -239,6 +241,9 @@ impl BloatRegistry {
                     }
                 }
                 MatchPattern::PathContains(needle) => normalized.contains(needle),
+                MatchPattern::PathEndsWith(suffix) => {
+                    normalized.trim_end_matches('/').ends_with(suffix)
+                }
                 MatchPattern::FileExtension(expected) => !ext.is_empty() && ext == *expected,
             };
             if matched {
